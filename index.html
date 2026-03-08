@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Compartir ubicación</title>
+</head>
+<body>
+
+<h2>Ver tu ubicación</h2>
+<button onclick="getLocation()">Aceptar y mostrar ubicación</button>
+
+<p id="demo"></p>
+
+<script>
+var x = document.getElementById("demo");
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else {
+    x.innerHTML = "La geolocalización no es soportada por este dispositivo.";
+  }
+}
+
+function showPosition(position) {
+  x.innerHTML = "Latitud: " + position.coords.latitude +
+  "<br>Longitud: " + position.coords.longitude;
+}
+</script>
+
+</body>
+</html>
